@@ -55,12 +55,12 @@ def plan(theme: str, twist: str):
 
 
 @cli.command()
-@click.option("--only", type=int, default=None, help="只写指定某一章（n 从 1 开始）")
+@click.option("--only", type=int, default=None, help="只写指定某一节（n 从 1 开始）")
 def write(only: int):
-    """按大纲逐节生成，存到 output/"""
+    """按大纲写导语 + 逐节生成，存到 output/"""
     client = _build_client()
     cfg = load_config()
-    write_all(client, cfg, only_chapter=only)
+    write_all(client, cfg, only_section=only)
 
 
 @cli.command()
